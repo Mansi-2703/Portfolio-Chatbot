@@ -1,0 +1,141 @@
+import json
+
+
+def lambda_handler(event, context):
+    print("Received event: " + json.dumps(event))
+
+    # Safely get intent name
+    intent = event.get('sessionState', {}).get('intent', {})
+    intent_name = intent.get('name', 'FallbackIntent')
+
+    # Default response
+    response_text = "You can ask about Mansi's Projects, Skills, Experience, Achievements, Education, or Contact details."
+
+    # ======================================================
+    # INTRODUCTION
+    # ======================================================
+    if intent_name == 'GetIntroduction':
+        response_text = (
+            "Mansi More is a Third Year BTech student specializing in Artificial Intelligence & Machine Learning "
+            "at Thakur College of Engineering & Technology with an outstanding CGPA of 9.81.\n\n"
+            "She has hands-on experience in AI research, full-stack development, and machine learning systems, "
+            "and actively participates in hackathons and real-world projects."
+        )
+
+    # ======================================================
+    # EDUCATION
+    # ======================================================
+    elif intent_name == 'GetEducation':
+        response_text = (
+            "BTech in Artificial Intelligence & Machine Learning\n"
+            "Thakur College of Engineering & Technology\n"
+            "2023 – 2027 (Third Year - Pursuing)\n"
+            "CGPA: 9.81"
+        )
+
+    # ======================================================
+    # SKILLS
+    # ======================================================
+    elif intent_name == 'GetSkills':
+        response_text = (
+            "Mansi's Technical Skills:\n\n"
+            "Languages: Python, C, C++, Java\n"
+            "Web: Node.js, React, RESTful APIs\n"
+            "AI/ML: Machine Learning, Artificial Intelligence\n"
+            "Databases: SQL, NoSQL\n"
+            "Tools: Git, GitHub\n\n"
+            "Soft Skills:\n"
+            "Leadership, Effective Communication, Critical Thinking, Teamwork"
+        )
+
+    # ======================================================
+    # EXPERIENCE
+    # ======================================================
+    elif intent_name == 'GetExperience':
+        response_text = (
+            "Research Intern – Tata Consultancy Services (July 2025 – August 2025)\n"
+            "- Worked on Generative AI, Agentic AI, and customizable AI systems.\n"
+            "- Designed AI-driven solution frameworks bridging academics and industry.\n\n"
+            "Developer Intern – Paranubhuti Foundation (Dec 2025 – Feb 2026)\n"
+            "- Contributed to scalable full-stack development.\n"
+            "- Built and optimized REST APIs.\n"
+            "- Worked in agile development workflows."
+        )
+
+    # ======================================================
+    # PROJECTS
+    # ======================================================
+    elif intent_name == 'GetProjects':
+        response_text = (
+            "Featured Projects:\n\n"
+            "1) Binance Trading Bot (Python, FastAPI)\n"
+            "Crypto trading bot with simulation mode.\n"
+            "GitHub: https://github.com/Mansi-2703/Mansi-binance-bot\n\n"
+            "2) Eira – AI Based Menstrual Period Tracker (Django, ML, Flutter)\n"
+            "Uses LSTM for intelligent cycle prediction.\n"
+            "GitHub: https://github.com/Mansi-2703/Eira---Period-Tracker-App\n\n"
+            "3) Exoplanet Classifier – NASA Space Apps\n"
+            "AI-based exoplanet detection system.\n"
+            "GitHub: https://github.com/Mansi-2703/exo_classifier"
+        )
+
+    # ======================================================
+    # ACHIEVEMENTS
+    # ======================================================
+    elif intent_name == 'GetAchievements':
+        response_text = (
+            "Achievements:\n\n"
+            "- Global Nominee – NASA Space Apps Challenge\n"
+            "- CGPA 9.81 Academic Excellence"
+        )
+
+    # ======================================================
+    # CERTIFICATIONS
+    # ======================================================
+    elif intent_name == 'GetCertifications':
+        response_text = (
+            "Certification:\n"
+            "NPTEL – Programming, Data Structures and Algorithms using Python"
+        )
+
+    # ======================================================
+    # CONTACT
+    # ======================================================
+    elif intent_name == 'GetContact':
+        response_text = (
+            "Email: moremanasi249@gmail.com\n"
+            "GitHub: https://github.com/Mansi-2703\n"
+            "LinkedIn: https://www.linkedin.com/in/mansimore2704"
+        )
+
+    # ======================================================
+    # GREETINGS
+    # ======================================================
+    elif intent_name == 'GetGreetings':
+        response_text = (
+            "Hello! I'm Mansi More's AI Assistant.\n\n"
+            "You can ask about her Education, Skills, Experience, Projects, Achievements, Certifications, or Contact Information."
+        )
+
+    # ======================================================
+    # RESPONSE FOR LEX V2
+    # ======================================================
+    response = {
+        "sessionState": {
+            "dialogAction": {
+                "type": "Close"
+            },
+            "intent": {
+                "name": intent_name,
+                "state": "Fulfilled"
+            }
+        },
+        "messages": [
+            {
+                "contentType": "PlainText",
+                "content": response_text
+            }
+        ]
+    }
+
+    return response
